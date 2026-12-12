@@ -1,0 +1,3 @@
+# Copy to proxy/.dev.vars for `wrangler dev` (that file is git-ignored).
+# In production use: npx wrangler secret put COINGECKO_API_KEY
+COINGECKO_API_KEY=your-coingecko-api-key-here

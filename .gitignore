@@ -45,3 +45,10 @@ app-example
 # generated native folders
 /ios
 /android
+
+# secrets (CoinGecko key lives only in the proxy's Cloudflare secret)
+.dev.vars
+proxy/.dev.vars
+proxy/.wrangler/
+.env.*
+!.env.example

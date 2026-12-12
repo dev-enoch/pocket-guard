@@ -1,0 +1,11 @@
+name = "pocket-guard-proxy"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# The CoinGecko key is NOT set here. Add it as an encrypted secret:
+#   npx wrangler secret put COINGECKO_API_KEY
+#
+# Optional plain vars (defaults shown):
+# [vars]
+# COINGECKO_BASE_URL = "https://pro-api.coingecko.com/api/v3"
+# COINGECKO_KEY_HEADER = "x-cg-pro-api-key"
