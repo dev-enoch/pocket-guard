@@ -28,7 +28,7 @@ function json(status, body, extraHeaders = {}) {
  */
 export async function handle(request, env, ctx = {}, deps = {}) {
   const doFetch = deps.fetch ?? fetch
-  const cache = deps.cache !== undefined ? deps.cache : globalThis.caches?.default ?? null
+  const cache = deps.cache !== undefined ? deps.cache : (globalThis.caches?.default ?? null)
   const url = new URL(request.url)
 
   if (request.method === 'OPTIONS') {

@@ -57,7 +57,12 @@ test('key is never echoed back to the client', async () => {
 test('unknown routes are refused', async () => {
   const calls = []
   for (const p of ['/coins/markets', '/onchain/networks/eth/tokens/0xabc', '/key', `/onchain/wallets/${MINT}/pnl`]) {
-    const res = await handle(new Request(`https://proxy.test/api/v3${p}`), env, {}, { fetch: fakeFetch(calls), cache: null })
+    const res = await handle(
+      new Request(`https://proxy.test/api/v3${p}`),
+      env,
+      {},
+      { fetch: fakeFetch(calls), cache: null },
+    )
     assert.equal(res.status, 403, p)
   }
   assert.equal(calls.length, 0)
