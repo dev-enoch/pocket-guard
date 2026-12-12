@@ -87,7 +87,7 @@ cd proxy && npm test # proxy tests
 
 ## The CoinGecko proxy (Cloudflare Worker)
 
-`proxy/` is a ~150-line Cloudflare Worker. It:
+`proxy/` is a ~200-line Cloudflare Worker. It:
 
 - reads the key from the `COINGECKO_API_KEY` **secret** (never in code, `wrangler.toml`, the app or the repo);
 - only forwards an **allowlist** of the 8 endpoints above (Solana only, address-validated, allowed query params only)
