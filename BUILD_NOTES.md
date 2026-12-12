@@ -57,3 +57,17 @@ Field names matched `lib/coingecko.ts`. Fixed from the real responses:
 - Fresh tokens can have `total_reserve_in_usd: null`, `gt_score: null`, `holders.count: null` — already handled.
 Sample mode now serves a real BONK snapshot (`lib/fixtures/bonk-2026-12-12.json`, trimmed); the "risky pump" sample stays illustrative.
 Real BONK verdict: SAFE, score 10 (top-10 holders 40.4% → caution). Proxy allowlist accepts all 10 app paths.
+
+## APK status (12 Dec 2026, 17:48 WAT): BUILT
+- `gradlew assembleRelease` succeeded on Muse's VM (run 16 after warming the dependency cache).
+- Copy: `~/workspace/pocket-guard-dist/pocket-guard-v1.0.0-sample-mode.apk` (≈95 MB, arm64-v8a + x86_64).
+  Package `com.devenoch.pocketguard`, version 1.0.0 (code 1), signed with APK Signature Scheme v2 using the local
+  release keystore in `~/workspace/pocket-guard-secrets/` (outside the repo). `apksigner verify` passes.
+- Checked the Hermes bundle inside the APK: no `pro-api.coingecko.com`, no `x-cg-pro-api-key`, no `CG-…` key pattern.
+  It contains the "Data by CoinGecko" attribution.
+- **This build has no `EXPO_PUBLIC_PROXY_URL`, so it runs in labelled SAMPLE mode.** After the proxy is deployed,
+  put the worker URL in `.env` and rebuild: `source ~/workspace/pocket-guard-secrets/signing.env && ./scripts/build-apk.sh`.
+  The Gradle cache is warm now, so a rebuild here takes minutes, not an hour.
+- VM quirks (build tooling only, kept in `~/workspace/tools`, not in the repo): the sandbox egress drops TLS without
+  ALPN and truncates long downloads, so Java talks to a local forwarder (`tls-forwarder.py 8898`) that fetches each
+  file with curl (resumable) and hands Gradle the complete body. `source ~/workspace/tools/android-env.sh` sets it up.
