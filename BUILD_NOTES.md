@@ -45,3 +45,15 @@ Submission deadline: **15 Dec 23:59 UTC = Wed 16 Dec 00:59 WAT.**
 ## APK
 
 See the "APK status" section at the bottom (updated after the Gradle run).
+
+## Real CoinGecko API check (12 Dec 2026, ~15:30 WAT)
+Called the real Analyst API through Muse's stored connection (key never written to disk or repo) for BONK
+`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` and a fresh pump.fun token. Every endpoint the app uses returned 200:
+token, info, pools, top_holders?holders=10, trades, ohlcv minute/hour/day, onchain simple token_price, simple/price (usd,ngn).
+Field names matched `lib/coingecko.ts`. Fixed from the real responses:
+- `is_honeypot` (and mint/freeze authority) come back as strings `"yes" | "no" | "unknown"`, not booleans.
+- `top_holders` returns `{"data": []}` when CoinGecko has no holder data (fresh pump.fun tokens); this used to crash the report.
+- `launchpad_details` also appears on the token endpoint; used as a fallback for the bonding-curve check.
+- Fresh tokens can have `total_reserve_in_usd: null`, `gt_score: null`, `holders.count: null` — already handled.
+Sample mode now serves a real BONK snapshot (`lib/fixtures/bonk-2026-12-12.json`, trimmed); the "risky pump" sample stays illustrative.
+Real BONK verdict: SAFE, score 10 (top-10 holders 40.4% → caution). Proxy allowlist accepts all 10 app paths.
