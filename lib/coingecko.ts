@@ -65,7 +65,9 @@ export interface CgTrade {
 }
 
 export type CgSimplePrice = Record<string, Record<string, number>>
-export type CgOnchainPrice = { data: { attributes: { token_prices: Record<string, string>; h24_price_change_percentage?: Record<string, string> } } }
+export type CgOnchainPrice = {
+  data: { attributes: { token_prices: Record<string, string>; h24_price_change_percentage?: Record<string, string> } }
+}
 
 export class CoinGeckoError extends Error {
   constructor(

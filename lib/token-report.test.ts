@@ -29,9 +29,13 @@ describe('loadTokenReport (sample mode)', () => {
 describe('parseMintAccount', () => {
   it('reads authorities from a jsonParsed mint', () => {
     const r = parseMintAccount({
-      data: { program: 'spl-token', parsed: { type: 'mint', info: { mintAuthority: null, freezeAuthority: 'Abc', supply: '1', decimals: 6 } } },
+      data: {
+        program: 'spl-token',
+        parsed: { type: 'mint', info: { mintAuthority: null, freezeAuthority: 'Abc', supply: '1', decimals: 6 } },
+      },
     })
     expect(r).toEqual({ mintAuthority: null, freezeAuthority: 'Abc', supply: '1', decimals: 6, program: 'spl-token' })
   })
-  it('rejects non-mint accounts', () => expect(parseMintAccount({ data: { parsed: { type: 'account', info: {} } } })).toBeNull())
+  it('rejects non-mint accounts', () =>
+    expect(parseMintAccount({ data: { parsed: { type: 'account', info: {} } } })).toBeNull())
 })

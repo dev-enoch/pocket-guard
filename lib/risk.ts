@@ -29,16 +29,7 @@ export interface RiskInput {
 }
 
 export type CheckId =
-  | 'honeypot'
-  | 'mint'
-  | 'freeze'
-  | 'liquidity'
-  | 'age'
-  | 'holders'
-  | 'dev'
-  | 'pressure'
-  | 'curve'
-  | 'trust'
+  'honeypot' | 'mint' | 'freeze' | 'liquidity' | 'age' | 'holders' | 'dev' | 'pressure' | 'curve' | 'trust'
 
 export interface RiskCheck {
   id: CheckId
@@ -81,7 +72,13 @@ export function assessRisk(input: RiskInput): RiskReport {
       reason: 'Flagged as a honeypot: buyers may not be able to sell. Do not buy.',
     })
   } else if (input.honeypot === false) {
-    checks.push({ id: 'honeypot', label: 'Can you sell?', level: 'safe', points: 0, reason: 'Not flagged as a honeypot.' })
+    checks.push({
+      id: 'honeypot',
+      label: 'Can you sell?',
+      level: 'safe',
+      points: 0,
+      reason: 'Not flagged as a honeypot.',
+    })
   } else {
     checks.push(unknown('honeypot', 'Can you sell?', 'honeypot status'))
   }
@@ -255,7 +252,10 @@ export function assessRisk(input: RiskInput): RiskReport {
     const sellShare24 = (input.sells24h / total24) * 100
     const sellShare1 = total1 > 0 ? ((input.sells1h ?? 0) / total1) * 100 : null
     if (sellShare24 >= 65 || (sellShare1 !== null && total1 >= 20 && sellShare1 >= 75)) {
-      const which = sellShare1 !== null && sellShare1 >= 75 && total1 >= 20 ? `${pct(sellShare1)} of trades in the last hour` : `${pct(sellShare24)} of trades in 24h`
+      const which =
+        sellShare1 !== null && sellShare1 >= 75 && total1 >= 20
+          ? `${pct(sellShare1)} of trades in the last hour`
+          : `${pct(sellShare24)} of trades in 24h`
       checks.push({
         id: 'pressure',
         label: 'Buy or sell pressure',
@@ -318,7 +318,10 @@ export function assessRisk(input: RiskInput): RiskReport {
   }
 
   const known = checks.filter((c) => c.level !== 'unknown').length
-  const score = Math.min(100, checks.reduce((sum, c) => sum + c.points, 0))
+  const score = Math.min(
+    100,
+    checks.reduce((sum, c) => sum + c.points, 0),
+  )
   const hasDanger = checks.some((c) => c.level === 'danger')
 
   let level: Level

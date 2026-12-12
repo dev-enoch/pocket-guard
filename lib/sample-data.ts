@@ -34,7 +34,10 @@ const TOKENS: Record<string, SampleToken> = {
     info: {
       gt_score: 88.1,
       gt_verified: true,
-      holders: { count: 960_000, distribution_percentage: { top_10: '21.4', '11_20': '6.1', '21_40': '5.2', rest: '67.3' } },
+      holders: {
+        count: 960_000,
+        distribution_percentage: { top_10: '21.4', '11_20': '6.1', '21_40': '5.2', rest: '67.3' },
+      },
       mint_authority: 'no',
       freeze_authority: 'no',
       is_honeypot: false,
@@ -54,7 +57,10 @@ const TOKENS: Record<string, SampleToken> = {
     info: {
       gt_score: 12.5,
       gt_verified: false,
-      holders: { count: 214, distribution_percentage: { top_10: '68.2', '11_20': '9.9', '21_40': '8.1', rest: '13.8' } },
+      holders: {
+        count: 214,
+        distribution_percentage: { top_10: '68.2', '11_20': '9.9', '21_40': '8.1', rest: '13.8' },
+      },
       mint_authority: 'yes',
       freeze_authority: 'yes',
       is_honeypot: 'unknown',
@@ -153,7 +159,9 @@ export function sampleResponse(pathAndQuery: string): unknown {
         ],
       }
     case sub.startsWith('/top_holders'): {
-      const top = Number((t.info.holders as { distribution_percentage: { top_10: string } }).distribution_percentage.top_10)
+      const top = Number(
+        (t.info.holders as { distribution_percentage: { top_10: string } }).distribution_percentage.top_10,
+      )
       const weights = [0.3, 0.18, 0.12, 0.1, 0.08, 0.06, 0.05, 0.04, 0.04, 0.03]
       return {
         data: {

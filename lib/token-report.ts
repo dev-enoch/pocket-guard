@@ -29,7 +29,7 @@ export interface TokenReport {
   fetchedAt: number
 }
 
-const settle = async <T,>(p: Promise<T>): Promise<T | null> => {
+const settle = async <T>(p: Promise<T>): Promise<T | null> => {
   try {
     return await p
   } catch {
