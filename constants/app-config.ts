@@ -7,7 +7,7 @@ import {
 } from '@wallet-ui/react-native-kit'
 
 export class AppConfig {
-  static identity: DappIdentity = { name: 'pocket-guard', uri: 'https://pocket-guard.example.com' }
+  static identity: DappIdentity = { name: 'Pocket Guard', uri: 'https://github.com/dev-enoch/pocket-guard' }
   static networks: SolanaCluster[] = [
     createSolanaDevnet({ url: 'https://api.devnet.solana.com' }),
     createSolanaLocalnet({ url: 'http://localhost:8899' }),
