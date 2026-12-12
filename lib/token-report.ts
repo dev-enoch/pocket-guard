@@ -37,24 +37,32 @@ const settle = async <T>(p: Promise<T>): Promise<T | null> => {
   }
 }
 
-const yesNo = (v: string | null | undefined): boolean | null => (v === 'yes' ? true : v === 'no' ? false : null)
+const yesNo = (v: string | boolean | null | undefined): boolean | null =>
+  v === true || v === 'yes' ? true : v === false || v === 'no' ? false : null
+
+/** top_holders returns { data: [] } when there is no holder data; never assume an object. */
+export function holdersFrom(resp: { data: { attributes?: { holders?: CgHolder[] } } | [] } | null): CgHolder[] {
+  if (!resp || !resp.data || Array.isArray(resp.data)) return []
+  return resp.data.attributes?.holders ?? []
+}
 
 export function buildRiskInput(
   info: CgTokenInfoAttributes | null,
   pools: CgPoolAttributes[],
   authorities: MintAuthorities | null,
   liquidityUsd: number | null,
+  tokenLaunch?: CgTokenInfoAttributes['launchpad_details'],
 ): RiskInput {
   const ages = pools
     .map((p) => (p.pool_created_at ? (Date.now() - Date.parse(p.pool_created_at)) / 3600_000 : NaN))
     .filter((h) => Number.isFinite(h) && h >= 0)
   const sum = (pick: (p: CgPoolAttributes) => number | undefined) =>
     pools.length ? pools.reduce((s, p) => s + (pick(p) ?? 0), 0) : null
-  const launch = info?.launchpad_details
+  const launch = info?.launchpad_details ?? tokenLaunch
   return {
     mintAuthorityActive: authorities ? authorities.mintAuthority !== null : yesNo(info?.mint_authority),
     freezeAuthorityActive: authorities ? authorities.freezeAuthority !== null : yesNo(info?.freeze_authority),
-    honeypot: info?.is_honeypot === true ? true : info?.is_honeypot === false ? false : null,
+    honeypot: yesNo(info?.is_honeypot),
     liquidityUsd,
     oldestPoolAgeHours: ages.length ? Math.max(...ages) : null,
     top10HoldersPct: toNumber(info?.holders?.distribution_percentage?.top_10),
@@ -94,15 +102,16 @@ export async function loadTokenReport(mint: string): Promise<TokenReport> {
     toNumber(t.total_reserve_in_usd) ??
     (poolList.length ? poolList.reduce((s, p) => s + (toNumber(p.reserve_in_usd) ?? 0), 0) : null)
 
+  const holderList = holdersFrom(holders)
   const missing: string[] = []
   if (!token) missing.push('price')
   if (!info) missing.push('token safety info')
   if (!pools) missing.push('pools')
-  if (!holders) missing.push('top holders')
+  if (!holderList.length) missing.push('top holders')
   if (!trades) missing.push('recent trades')
   if (!fx) missing.push('naira rate')
 
-  const risk = assessRisk(buildRiskInput(i, poolList, authorities, liquidityUsd))
+  const risk = assessRisk(buildRiskInput(i, poolList, authorities, liquidityUsd, t.launchpad_details))
 
   return {
     mint,
@@ -118,7 +127,7 @@ export async function loadTokenReport(mint: string): Promise<TokenReport> {
     volume24hUsd: toNumber(t.volume_usd?.h24),
     holdersCount: i?.holders?.count ?? null,
     pools: poolList,
-    holders: holders?.data.attributes.holders ?? [],
+    holders: holderList,
     trades: trades?.data ?? [],
     authorities,
     authoritySource: authorities ? 'solana-rpc' : i?.mint_authority ? 'coingecko' : 'none',

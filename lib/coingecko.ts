@@ -16,6 +16,7 @@ export interface CgTokenAttributes {
   market_cap_usd?: string | null
   total_reserve_in_usd?: string | null
   volume_usd?: { h24?: string | null } | null
+  launchpad_details?: CgTokenInfoAttributes['launchpad_details']
 }
 
 export interface CgTokenInfoAttributes {
@@ -25,12 +26,18 @@ export interface CgTokenInfoAttributes {
   image_url?: string | null
   gt_score?: number | null
   gt_verified?: boolean | null
-  holders?: { count?: number | null; distribution_percentage?: Record<string, string> | null } | null
+  holders?: { count?: number | null; distribution_percentage?: Record<string, string> | null; last_updated?: string | null } | null
+  gt_score_details?: Record<string, number> | null
   mint_authority?: string | null
   freeze_authority?: string | null
-  is_honeypot?: boolean | 'unknown' | null
+  /** Real API returns 'yes' | 'no' | 'unknown' (strings); booleans tolerated. */
+  is_honeypot?: 'yes' | 'no' | 'unknown' | boolean | null
   developer_holding_percentage?: string | null
-  launchpad_details?: { completed?: boolean | null; graduation_percentage?: number | null } | null
+  launchpad_details?: {
+    completed?: boolean | null
+    graduation_percentage?: number | null
+    migrated_destination_pool_address?: string | null
+  } | null
   websites?: string[]
   twitter_handle?: string | null
 }
@@ -58,6 +65,7 @@ export interface CgHolder {
 export interface CgTrade {
   attributes: {
     kind: 'buy' | 'sell'
+    pool_dex?: string
     volume_in_usd: string
     block_timestamp: string
     tx_from_address?: string
@@ -106,8 +114,9 @@ export const coingecko = {
   token: (mint: string) => get<{ data: { attributes: CgTokenAttributes } }>(tokenPath(mint)),
   tokenInfo: (mint: string) => get<{ data: { attributes: CgTokenInfoAttributes } }>(`${tokenPath(mint)}/info`),
   tokenPools: (mint: string) => get<{ data: { attributes: CgPoolAttributes }[] }>(`${tokenPath(mint)}/pools`),
+  // Returns { data: [] } (not an object) when CoinGecko has no holder data, e.g. fresh pump.fun tokens.
   topHolders: (mint: string, holders = 10) =>
-    get<{ data: { attributes: { holders: CgHolder[] } } }>(`${tokenPath(mint)}/top_holders`, { holders }),
+    get<{ data: { attributes?: { holders?: CgHolder[] } } | [] }>(`${tokenPath(mint)}/top_holders`, { holders }),
   trades: (mint: string) => get<{ data: CgTrade[] }>(`${tokenPath(mint)}/trades`),
   ohlcv: (mint: string, timeframe: 'day' | 'hour' | 'minute', aggregate: number, limit: number) =>
     get<{ data: { attributes: { ohlcv_list: number[][] } } }>(`${tokenPath(mint)}/ohlcv/${timeframe}`, {
