@@ -1,5 +1,7 @@
 // Clearly labelled SAMPLE data, used only when no proxy URL is configured (local dev / UI review).
-// Shapes mirror real CoinGecko onchain responses. Numbers are illustrative, not live.
+// BONK is a real CoinGecko API snapshot captured 12 Dec 2026 (lib/fixtures), so shapes are exactly
+// what the API returns. The "risky pump" token is illustrative only, to show every danger flag.
+import bonkSnapshot from './fixtures/bonk-2026-12-12.json'
 
 const now = Date.now()
 const hoursAgo = (h: number) => new Date(now - h * 3600_000).toISOString()
@@ -22,29 +24,6 @@ interface SampleToken {
 }
 
 const TOKENS: Record<string, SampleToken> = {
-  [SAMPLE_MINTS.BONK]: {
-    name: 'Bonk (sample)',
-    symbol: 'BONK',
-    price: 0.0000214,
-    fdv: 1_790_000_000,
-    liquidity: 6_400_000,
-    poolAgeHours: 24 * 700,
-    change24: -2.4,
-    tx: { h1: [410, 388], h24: [9120, 8760] },
-    info: {
-      gt_score: 88.1,
-      gt_verified: true,
-      holders: {
-        count: 960_000,
-        distribution_percentage: { top_10: '21.4', '11_20': '6.1', '21_40': '5.2', rest: '67.3' },
-      },
-      mint_authority: 'no',
-      freeze_authority: 'no',
-      is_honeypot: false,
-      developer_holding_percentage: null,
-      launchpad_details: null,
-    },
-  },
   [SAMPLE_MINTS.RISKY]: {
     name: 'Moon Cat (sample)',
     symbol: 'MCAT',
@@ -84,17 +63,43 @@ function ohlcv(t: SampleToken, points: number) {
   return list.reverse() // CoinGecko returns newest first
 }
 
+const snap = bonkSnapshot as unknown as {
+  token: unknown
+  info: unknown
+  pools: unknown
+  top_holders: unknown
+  trades: unknown
+  ohlcv: Record<string, number[][]>
+  token_price: { data: { attributes: { token_prices: Record<string, string>; h24_price_change_percentage: Record<string, string> } } }
+  simple_price: unknown
+}
+
+function snapshotResponse(sub: string): unknown {
+  if (sub === '') return snap.token
+  if (sub === '/info') return snap.info
+  if (sub === '/pools') return snap.pools
+  if (sub.startsWith('/top_holders')) return snap.top_holders
+  if (sub === '/trades') return snap.trades
+  const tf = sub.match(/^\/ohlcv\/(minute|hour|day)$/)
+  if (tf) return { data: { attributes: { ohlcv_list: snap.ohlcv[tf[1]] ?? [] } } }
+  return undefined
+}
+
 export function sampleResponse(pathAndQuery: string): unknown {
   const [path] = pathAndQuery.split('?')
-  if (path === '/simple/price') {
-    return { 'usd-coin': { usd: 1, ngn: 1460 }, solana: { usd: 138, ngn: 201_480 } }
-  }
+  if (path === '/simple/price') return snap.simple_price
   const priceMatch = path.match(/^\/onchain\/simple\/networks\/solana\/token_price\/(.+)$/)
   if (priceMatch) {
     const mints = priceMatch[1].split(',')
     const token_prices: Record<string, string> = {}
     const h24: Record<string, string> = {}
+    const real = snap.token_price.data.attributes
     for (const m of mints) {
+      if (m === SAMPLE_MINTS.BONK) {
+        token_prices[m] = real.token_prices[m]
+        h24[m] = real.h24_price_change_percentage[m]
+        continue
+      }
       const t = TOKENS[m]
       if (t) {
         token_prices[m] = String(t.price)
@@ -107,6 +112,7 @@ export function sampleResponse(pathAndQuery: string): unknown {
   if (!m) return undefined
   const mint = m[1]
   const sub = m[2] ?? ''
+  if (mint === SAMPLE_MINTS.BONK) return snapshotResponse(sub)
   const t = TOKENS[mint]
   if (!t) return undefined
   const base = { address: mint, name: t.name, symbol: t.symbol, image_url: null }
