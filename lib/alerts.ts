@@ -10,14 +10,18 @@ import { ACTIVE_WALLET_KEY, dueAlerts, store } from './watchlist'
 
 export const ALERT_TASK = 'pocket-guard-price-alerts'
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-})
+try {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+    }),
+  })
+} catch {
+  // Notifications are best effort; never block launch.
+}
 
 export async function ensureNotificationPermission(): Promise<boolean> {
   const current = await Notifications.getPermissionsAsync()
@@ -67,14 +71,18 @@ export async function checkAlerts(wallet?: string | null): Promise<number> {
   return due.length
 }
 
-TaskManager.defineTask(ALERT_TASK, async () => {
-  try {
-    await checkAlerts()
-    return BackgroundTask.BackgroundTaskResult.Success
-  } catch {
-    return BackgroundTask.BackgroundTaskResult.Failed
-  }
-})
+try {
+  TaskManager.defineTask(ALERT_TASK, async () => {
+    try {
+      await checkAlerts()
+      return BackgroundTask.BackgroundTaskResult.Success
+    } catch {
+      return BackgroundTask.BackgroundTaskResult.Failed
+    }
+  })
+} catch {
+  // Background task registration is best effort; never block launch.
+}
 
 export async function registerBackgroundAlerts() {
   try {

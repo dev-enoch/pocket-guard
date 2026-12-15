@@ -2,7 +2,7 @@
   "expo": {
     "name": "Pocket Guard",
     "slug": "pocket-guard",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pocketguard",
@@ -20,20 +20,14 @@
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "predictiveBackGestureEnabled": false,
       "package": "com.devenoch.pocketguard",
-      "permissions": ["android.permission.CAMERA", "android.permission.POST_NOTIFICATIONS"]
+      "permissions": ["android.permission.CAMERA", "android.permission.POST_NOTIFICATIONS"],
+      "versionCode": 2
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      [
-        "expo-dev-client",
-        {
-          "showMenuAtLaunch": false,
-          "skipOnboarding": true
-        }
-      ],
       "expo-font",
       "expo-router",
       [

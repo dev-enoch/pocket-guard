@@ -10,7 +10,12 @@ Built for the Superteam Earn bounty _Long Tail: Seeker Mobile Apps with CoinGeck
 React Native), started from the official Solana Mobile template (`npx solana-mobile@latest create`, template
 `expo-kit-minimal`).
 
-**APK:** _link to GitHub release goes here_ · **Demo video:** _link goes here_
+**APK:** [pocket-guard-v1.0.1.apk](https://github.com/dev-enoch/pocket-guard/releases/tag/v1.0.1) (live CoinGecko data via
+the proxy below) · **Demo video:** _link goes here_
+
+**Live proxy:** https://pocket-guard-proxy.arhyelphilip024.workers.dev (`/health` → `keyConfigured: true`). The release
+APK is built with `EXPO_PUBLIC_PROXY_URL` set to this proxy, so it shows live data — no sample-data banner. The
+CoinGecko key lives only as a Cloudflare secret in the proxy; it is not in the app, APK or repo.
 
 ## Screenshots
 

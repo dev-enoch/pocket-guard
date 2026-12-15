@@ -66,5 +66,5 @@ Speak slowly; the numbers on screen will be live, so read what you see.
 
 ---
 
-Checklist before recording: proxy `/health` shows `keyConfigured: true`; airplane mode off; notifications allowed;
+Checklist before recording: proxy https://pocket-guard-proxy.arhyelphilip024.workers.dev/health shows `keyConfigured: true` (verified 14 Dec 2026, live SOL/NGN data returning); airplane mode off; notifications allowed;
 Fake Wallet installed; screen recorder includes audio; total under 3:00.

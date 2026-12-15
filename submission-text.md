@@ -1,6 +1,6 @@
 # Superteam Earn submission — Pocket Guard
 
-Fill the links in square brackets before submitting. Check the form's exact fields on the day; this covers the usual
+Only the demo video link is blank. Check the form's exact fields on the day; this covers the usual
 ones (link, tweet/notes, description).
 
 **Project name:** Pocket Guard
@@ -8,9 +8,9 @@ ones (link, tweet/notes, description).
 **One-liner:** Scan a Solana token before you buy it — a plain-language safety verdict and naira price from CoinGecko's
 on-chain data, with a wallet-signed watchlist and price alerts.
 
-**GitHub repo:** [https://github.com/dev-enoch/pocket-guard]
+**GitHub repo:** https://github.com/dev-enoch/pocket-guard
 
-**APK:** [GitHub release link]
+**APK:** https://github.com/dev-enoch/pocket-guard/releases/tag/v1.0.1 (pocket-guard-v1.0.1.apk, live data)
 
 **Demo video (≤3 min):** [YouTube/Drive link]
 
@@ -35,7 +35,7 @@ Wallet: connect with Mobile Wallet Adapter via Seeker Connect (works with the Fa
 prove ownership — that signature unlocks a watchlist and local price alerts (expo-notifications, checked in the
 foreground and by a background task) stored per wallet.
 
-The CoinGecko key never ships: the app talks to a small Cloudflare Worker that holds the key as a secret, allows only
+The CoinGecko key never ships: the app talks to a small Cloudflare Worker (https://pocket-guard-proxy.arhyelphilip024.workers.dev, /health keyConfigured: true) that holds the key as a secret, allows only
 the 8 endpoints the app uses, validates addresses, and caches at the edge. "Data by CoinGecko API" is shown on every
 data screen.
 
@@ -48,4 +48,4 @@ expo-camera, expo-notifications, expo-background-task, react-native-svg; Cloudfl
 **Short tweet (optional):**
 Built Pocket Guard for the @CoinGecko × @solanamobile Seeker bounty: scan any Solana token before you buy — mint/freeze
 authority, liquidity, pool age, holders and sell pressure in plain language, priced in naira. Wallet-signed watchlist +
-alerts. [repo link] [video link]
+alerts. https://github.com/dev-enoch/pocket-guard [video link]

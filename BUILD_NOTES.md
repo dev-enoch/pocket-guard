@@ -71,3 +71,29 @@ Real BONK verdict: SAFE, score 10 (top-10 holders 40.4% → caution). Proxy allo
 - VM quirks (build tooling only, kept in `~/workspace/tools`, not in the repo): the sandbox egress drops TLS without
   ALPN and truncates long downloads, so Java talks to a local forwarder (`tls-forwarder.py 8898`) that fetches each
   file with curl (resumable) and hands Gradle the complete body. `source ~/workspace/tools/android-env.sh` sets it up.
+
+## APK status (14 Dec 2026, ~21:21 WAT): LIVE-DATA BUILD BUILT
+- Proxy live: https://pocket-guard-proxy.arhyelphilip024.workers.dev/health → {"ok":true,"keyConfigured":true};
+  /api/v3/simple/price returns real SOL USD/NGN data. Key pasted by Enoch into Cloudflare as a secret.
+- Release APK rebuilt with EXPO_PUBLIC_PROXY_URL set to the live proxy (sample mode off):
+  `~/workspace/pocket-guard-dist/pocket-guard-v1.0.0.apk`, 53 MB, arm64-v8a only (Seeker/phones),
+  package com.devenoch.pocketguard, version 1.0.0 (code 1), same release keystore, apksigner verify passes.
+  SHA-256: 78efc019ab6b007196b8dd6bf1e92cb976504bb9147f8ca8216c0e35d6f388db
+- Bundle checks: proxy URL present; no pro-api.coingecko.com, no x-cg-pro-api-key, no CG-… key pattern,
+  no SAMPLE DATA banner string; "Data by CoinGecko" attribution present. check-no-secrets clean.
+- Tests: tsc clean, lint clean, 30 app tests pass, 7 proxy tests pass.
+- Remaining: GitHub push + Release v1.0.0 upload of the APK, wallet test on device, demo video, Superteam submission.
+
+## APK v1.0.1 (15 Dec 2026): crash-on-launch fix build
+- v1.0.0 closed instantly on Enoch's Galaxy S23 (no splash). No device log available,
+  so root cause is not proven; fixed every native/entry suspect at once:
+  removed expo-dev-client from release (plugin + dependency), added missing
+  babel.config.js (babel-preset-expo), disabled R8 minify/shrink in release
+  (scripts/build-apk.sh), guarded quick-crypto install, notification/background-task
+  top-level registration, and SeekerConnect restore; added root error boundary.
+- `pocket-guard-v1.0.1.apk`: 67 MB, arm64-v8a, version 1.0.1 (code 2), same keystore,
+  apksigner verify passes. SHA-256 d3993d40f8125a2bbe8bde6edb8eb7390eccee5f4412aebc07bffeb3251416a4
+- Bundle scan: proxy URL present, no pro-api.coingecko.com, no x-cg-pro-api-key,
+  no SAMPLE DATA, attribution present, no DevLauncher classes, SeekerConnect present.
+- Tests: tsc clean, lint clean, 30/30 app tests.
+- Still needs on-device confirmation that it opens (S23) before submission.

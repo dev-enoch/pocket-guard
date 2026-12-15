@@ -31,6 +31,13 @@ npx expo prebuild -p android --clean --no-install
 # Inject release signing into the generated (git-ignored) android/ project.
 node scripts/apply-release-signing.js
 
+# v1.0.0 crashed instantly on a Galaxy S23 (no splash). R8 minify/shrink is a
+# prime suspect for stripping native-module/reflection classes, so release
+# builds ship unminified until on-device verified.
+sed -i 's/android.enableMinifyInReleaseBuilds=true/android.enableMinifyInReleaseBuilds=false/' android/gradle.properties
+sed -i 's/android.enableShrinkResourcesInReleaseBuilds=true/android.enableShrinkResourcesInReleaseBuilds=false/' android/gradle.properties
+grep -E 'enableMinify|enableShrink' android/gradle.properties || true
+
 cd android
 ./gradlew assembleRelease --no-daemon
 cd ..

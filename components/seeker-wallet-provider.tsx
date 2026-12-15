@@ -55,9 +55,14 @@ export function SeekerWalletProvider({
   const { data: authorization } = useQuery({
     queryKey,
     queryFn: async () => {
-      await SeekerConnect.configure({ chain, identity })
-      const restored = await SeekerConnect.restore()
-      return restored?.chain === chain ? restored : null
+      try {
+        await SeekerConnect.configure({ chain, identity })
+        const restored = await SeekerConnect.restore()
+        return restored?.chain === chain ? restored : null
+      } catch {
+        // No wallet / native module unavailable: open disconnected, never crash launch.
+        return null
+      }
     },
   })
   const client = useMemo(() => createDefaultClient(cluster), [cluster])
