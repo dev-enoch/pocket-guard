@@ -13,11 +13,26 @@ React Native), started from the official Solana Mobile template (`npx solana-mob
 **APK:** [pocket-guard-v1.0.1.apk](https://github.com/dev-enoch/pocket-guard/releases/tag/v1.0.1) (live CoinGecko data via
 the proxy below) · **Demo video:** _link goes here_
 
-**Live proxy:** https://pocket-guard-proxy.arhyelphilip024.workers.dev (`/health` → `keyConfigured: true`). The release
-APK is built with `EXPO_PUBLIC_PROXY_URL` set to this proxy, so it shows live data - no sample-data banner. The
-CoinGecko key lives only as a Cloudflare secret in the proxy; it is not in the app, APK or repo.
+**Live proxy:** https://pocket-guard-proxy.arhyelphilip024.workers.dev (`/health` returns `keyConfigured: true`). The
+release APK is built with `EXPO_PUBLIC_PROXY_URL` set to this proxy, so it shows live data, no sample-data banner.
+The CoinGecko key lives only as a Cloudflare secret in the proxy; it is not in the app, APK or repo.
+
+## Judge quick test (2 minutes)
+
+1. Install the APK: [pocket-guard-v1.0.1.apk](https://github.com/dev-enoch/pocket-guard/releases/tag/v1.0.1)
+   (arm64, Android 7+). Open it. There is no SAMPLE DATA banner, prices are live.
+2. Tap **BONK** on the home screen, or paste any Solana token mint. You get a verdict (Looks OK / Careful / High
+   risk), the reasons behind it, and the price in USD and naira, all from CoinGecko. Try a fresh pump.fun mint too
+   and watch the verdict change. Check the proxy yourself:
+   `curl https://pocket-guard-proxy.arhyelphilip024.workers.dev/health`
+3. Tap **Connect with Seeker**, approve in your MWA wallet (Fake Wallet works, see below), then **Sign to unlock
+   watchlist** and approve the free message signature. Add the token to your watchlist and set a price alert.
+
+That is the whole product: CoinGecko data in, plain-language verdict out, wallet-signed watchlist on top.
 
 ## Screenshots
+
+Screenshots to be added from a real device before submission (home, verdict, reasons, watchlist).
 
 | Home         | Verdict      | Reasons      | Watchlist    |
 | ------------ | ------------ | ------------ | ------------ |
