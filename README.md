@@ -1,7 +1,7 @@
 # Pocket Guard
 
 **Scan a Solana token before you buy it.** Paste or scan a token mint and Pocket Guard gives a plain-language
-verdict — _Looks OK_, _Careful_ or _High risk_ — with the reasons behind it: can more be printed, can your tokens be
+verdict - _Looks OK_, _Careful_ or _High risk_ - with the reasons behind it: can more be printed, can your tokens be
 frozen, how deep the liquidity is, how new the pool is, who holds the supply, and whether sellers are dumping. Price is
 shown in **naira and dollars**. Connect your Seeker wallet, sign once to prove it's yours, and keep a private watchlist
 with local price alerts.
@@ -14,7 +14,7 @@ React Native), started from the official Solana Mobile template (`npx solana-mob
 the proxy below) · **Demo video:** _link goes here_
 
 **Live proxy:** https://pocket-guard-proxy.arhyelphilip024.workers.dev (`/health` → `keyConfigured: true`). The release
-APK is built with `EXPO_PUBLIC_PROXY_URL` set to this proxy, so it shows live data — no sample-data banner. The
+APK is built with `EXPO_PUBLIC_PROXY_URL` set to this proxy, so it shows live data - no sample-data banner. The
 CoinGecko key lives only as a Cloudflare secret in the proxy; it is not in the app, APK or repo.
 
 ## Screenshots
@@ -23,7 +23,7 @@ CoinGecko key lives only as a Cloudflare secret in the proxy; it is not in the a
 | ------------ | ------------ | ------------ | ------------ |
 | _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
 
-<!-- Add 2–4 screenshots/GIFs to docs/ and link them here before submitting. -->
+<!-- Add 2-4 screenshots/GIFs to docs/ and link them here before submitting. -->
 
 ## How CoinGecko API is used
 
@@ -45,7 +45,7 @@ Every screen that shows this data carries the **“Data by CoinGecko API”** at
 The verdict (`lib/risk.ts`) turns these fields into points: honeypot +50, mint authority +25, freeze authority +25,
 liquidity < $10K +25 (< $100K +12), first pool < 24h +20 (< 7d +10), top-10 holders > 50% +20 (> 30% +10), creator
 
-> 10% +10, sell-dominated trading +10, still on bonding curve +10, GT Score < 30 +10. 0–19 _Looks OK_, 20–49 _Careful_,
+> 10% +10, sell-dominated trading +10, still on bonding curve +10, GT Score < 30 +10. 0-19 _Looks OK_, 20-49 _Careful_,
 > 50+ _High risk_; any single red flag is at least _Careful_; fewer than three checks with data → _Not enough data_.
 
 ## How Solana Mobile is used
@@ -59,7 +59,7 @@ liquidity < $10K +25 (< $100K +12), first pool < 24h +20 (< 7d +10), top-10 hold
 - **Watchlist & alerts are tied to the wallet**: storage is keyed by the connected address, so another wallet on the
   same phone sees its own list.
 - **Solana RPC**: mint and freeze authority are read directly from the token's mint account on mainnet
-  (`getAccountInfo`, `jsonParsed`) — the authoritative source — with CoinGecko's token info as fallback.
+  (`getAccountInfo`, `jsonParsed`) - the authoritative source - with CoinGecko's token info as fallback.
 
 ### Testing with the Fake Wallet
 
@@ -80,7 +80,7 @@ npm run android             # dev build on a connected device/emulator
 ```
 
 Without `EXPO_PUBLIC_PROXY_URL` the app runs in **sample-data mode**: every screen shows a _SAMPLE DATA_ banner and
-uses built-in example tokens, so the UI can be reviewed without a key. Never put the CoinGecko key in `.env` —
+uses built-in example tokens, so the UI can be reviewed without a key. Never put the CoinGecko key in `.env` -
 `EXPO_PUBLIC_*` values are compiled into the APK.
 
 ```bash
@@ -96,7 +96,7 @@ cd proxy && npm test # proxy tests
 
 - reads the key from the `COINGECKO_API_KEY` **secret** (never in code, `wrangler.toml`, the app or the repo);
 - only forwards an **allowlist** of the 8 endpoints above (Solana only, address-validated, allowed query params only)
-  — anything else gets 403, non-GET gets 405;
+  - anything else gets 403, non-GET gets 405;
 - caches responses at the edge (30 s for prices/trades, 60 s pools/charts, 5 min token info/holders);
 - returns 503 with a clear message if the key is missing; `GET /health` reports `{ ok, keyConfigured }`.
 

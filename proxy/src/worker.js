@@ -1,4 +1,4 @@
-// Pocket Guard CoinGecko proxy — Cloudflare Worker.
+// Pocket Guard CoinGecko proxy - Cloudflare Worker.
 //
 // The app calls  https://<your-worker>/api/v3/<coingecko path>
 // The worker checks the path against an allowlist, adds the CoinGecko key from the

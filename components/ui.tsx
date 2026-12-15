@@ -18,7 +18,7 @@ export function SampleBanner() {
   if (!Config.sampleMode) return null
   return (
     <View style={s.sample}>
-      <Text style={s.sampleText}>SAMPLE DATA — set EXPO_PUBLIC_PROXY_URL for live CoinGecko data</Text>
+      <Text style={s.sampleText}>SAMPLE DATA - set EXPO_PUBLIC_PROXY_URL for live CoinGecko data</Text>
     </View>
   )
 }

@@ -1,6 +1,6 @@
 /** Prices of memecoins span 1e-10 to 1e5, so pick precision from magnitude. */
 export function formatPrice(value: number | null | undefined, currency: 'USD' | 'NGN'): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return '—'
+  if (value === null || value === undefined || !Number.isFinite(value)) return '-'
   const symbol = currency === 'USD' ? '$' : '₦'
   const abs = Math.abs(value)
   if (abs === 0) return `${symbol}0`
@@ -14,7 +14,7 @@ export function formatPrice(value: number | null | undefined, currency: 'USD' | 
 
 /** $1.2K, $3.4M, ₦5.6B */
 export function formatCompact(value: number | null | undefined, currency: 'USD' | 'NGN'): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return '—'
+  if (value === null || value === undefined || !Number.isFinite(value)) return '-'
   const symbol = currency === 'USD' ? '$' : '₦'
   const abs = Math.abs(value)
   const units: [number, string][] = [
@@ -30,7 +30,7 @@ export function formatCompact(value: number | null | undefined, currency: 'USD' 
 }
 
 export function formatPercent(value: number | null | undefined, signed = false): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return '—'
+  if (value === null || value === undefined || !Number.isFinite(value)) return '-'
   const sign = signed && value > 0 ? '+' : ''
   return `${sign}${value.toFixed(Math.abs(value) >= 10 ? 0 : 1)}%`
 }

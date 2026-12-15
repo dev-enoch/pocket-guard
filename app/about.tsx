@@ -3,16 +3,16 @@ import { Attribution, Section } from '@/components/ui'
 import { colors } from '@/constants/theme'
 
 const ROWS: [string, string][] = [
-  ['Honeypot flag', '+50 — CoinGecko token info is_honeypot'],
-  ['Mint authority on', '+25 — Solana mint account (mainnet RPC), CoinGecko as fallback'],
-  ['Freeze authority on', '+25 — same sources'],
-  ['Liquidity < $10K', '+25 (< $100K: +12) — CoinGecko pools reserve_in_usd'],
-  ['First pool < 24h old', '+20 (< 7 days: +10) — pool_created_at'],
-  ['Top 10 hold > 50%', '+20 (> 30%: +10) — holders.distribution_percentage'],
-  ['Creator holds > 10%', '+10 — developer_holding_percentage'],
-  ['Sells dominate', '+10 — pool transactions buys vs sells (1h, 24h)'],
-  ['Still on bonding curve', '+10 — launchpad_details'],
-  ['GT Score < 30', '+10 — gt_score'],
+  ['Honeypot flag', '+50 - CoinGecko token info is_honeypot'],
+  ['Mint authority on', '+25 - Solana mint account (mainnet RPC), CoinGecko as fallback'],
+  ['Freeze authority on', '+25 - same sources'],
+  ['Liquidity < $10K', '+25 (< $100K: +12) - CoinGecko pools reserve_in_usd'],
+  ['First pool < 24h old', '+20 (< 7 days: +10) - pool_created_at'],
+  ['Top 10 hold > 50%', '+20 (> 30%: +10) - holders.distribution_percentage'],
+  ['Creator holds > 10%', '+10 - developer_holding_percentage'],
+  ['Sells dominate', '+10 - pool transactions buys vs sells (1h, 24h)'],
+  ['Still on bonding curve', '+10 - launchpad_details'],
+  ['GT Score < 30', '+10 - gt_score'],
 ]
 
 export default function AboutScreen() {
@@ -20,7 +20,7 @@ export default function AboutScreen() {
     <ScrollView style={s.screen} contentContainerStyle={s.content}>
       <Section title="How the verdict works">
         <Text style={s.p}>
-          Each check adds risk points. 0–19 is “Looks OK”, 20–49 “Careful”, 50+ “High risk”. Any single red flag makes
+          Each check adds risk points. 0-19 is “Looks OK”, 20-49 “Careful”, 50+ “High risk”. Any single red flag makes
           it at least “Careful”. If fewer than three checks have data, Pocket Guard says so instead of guessing.
         </Text>
         {ROWS.map(([a, b]) => (

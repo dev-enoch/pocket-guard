@@ -29,7 +29,7 @@ describe('format', () => {
     expect(formatPrice(245000.4, 'NGN')).toBe('₦245,000')
     expect(formatPrice(1.5, 'NGN')).toBe('₦1.50')
   })
-  it('handles missing values', () => expect(formatPrice(null, 'USD')).toBe('—'))
+  it('handles missing values', () => expect(formatPrice(null, 'USD')).toBe('-'))
   it('compacts big numbers', () => {
     expect(formatCompact(2_500_000, 'USD')).toBe('$2.5M')
     expect(formatCompact(950, 'NGN')).toBe('₦950')

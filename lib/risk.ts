@@ -56,13 +56,13 @@ const usd = (n: number) =>
   n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(1)}K` : `$${Math.round(n)}`
 
 function unknown(id: CheckId, label: string, what: string): RiskCheck {
-  return { id, label, level: 'unknown', points: 0, reason: `No data on ${what} yet — treat this as unchecked.` }
+  return { id, label, level: 'unknown', points: 0, reason: `No data on ${what} yet - treat this as unchecked.` }
 }
 
 export function assessRisk(input: RiskInput): RiskReport {
   const checks: RiskCheck[] = []
 
-  // 1. Honeypot — can you sell at all?
+  // 1. Honeypot - can you sell at all?
   if (input.honeypot === true) {
     checks.push({
       id: 'honeypot',
@@ -83,7 +83,7 @@ export function assessRisk(input: RiskInput): RiskReport {
     checks.push(unknown('honeypot', 'Can you sell?', 'honeypot status'))
   }
 
-  // 2. Mint authority — can more be printed?
+  // 2. Mint authority - can more be printed?
   if (input.mintAuthorityActive === true) {
     checks.push({
       id: 'mint',
@@ -104,7 +104,7 @@ export function assessRisk(input: RiskInput): RiskReport {
     checks.push(unknown('mint', 'Can more be printed?', 'mint authority'))
   }
 
-  // 3. Freeze authority — can your tokens be frozen?
+  // 3. Freeze authority - can your tokens be frozen?
   if (input.freezeAuthorityActive === true) {
     checks.push({
       id: 'freeze',
@@ -125,7 +125,7 @@ export function assessRisk(input: RiskInput): RiskReport {
     checks.push(unknown('freeze', 'Can your tokens be frozen?', 'freeze authority'))
   }
 
-  // 4. Liquidity — can you get out without crashing the price?
+  // 4. Liquidity - can you get out without crashing the price?
   if (input.liquidityUsd !== null) {
     const l = input.liquidityUsd
     if (l < 10_000) {
@@ -142,7 +142,7 @@ export function assessRisk(input: RiskInput): RiskReport {
         label: 'Liquidity',
         level: 'caution',
         points: 12,
-        reason: `${usd(l)} in pools. Thin — keep any position small.`,
+        reason: `${usd(l)} in pools. Thin - keep any position small.`,
       })
     } else {
       checks.push({
@@ -157,7 +157,7 @@ export function assessRisk(input: RiskInput): RiskReport {
     checks.push(unknown('liquidity', 'Liquidity', 'pool liquidity'))
   }
 
-  // 5. Pool age — rug pulls cluster in the first days
+  // 5. Pool age - rug pulls cluster in the first days
   if (input.oldestPoolAgeHours !== null) {
     const h = input.oldestPoolAgeHours
     if (h < 24) {
@@ -304,7 +304,7 @@ export function assessRisk(input: RiskInput): RiskReport {
         label: 'GeckoTerminal score',
         level: 'caution',
         points: 10,
-        reason: `GT Score ${Math.round(s)}/100 — low on pool, trading and info signals.`,
+        reason: `GT Score ${Math.round(s)}/100 - low on pool, trading and info signals.`,
       })
     } else {
       checks.push({
@@ -331,10 +331,10 @@ export function assessRisk(input: RiskInput): RiskReport {
     headline = 'Not enough data to judge this token'
   } else if (score >= 50 || input.honeypot === true) {
     level = 'danger'
-    headline = 'High risk — avoid or only risk what you can lose'
+    headline = 'High risk - avoid or only risk what you can lose'
   } else if (score >= 20 || hasDanger) {
     level = 'caution'
-    headline = 'Be careful — read the red flags first'
+    headline = 'Be careful - read the red flags first'
   } else {
     level = 'safe'
     headline = 'No major red flags found'

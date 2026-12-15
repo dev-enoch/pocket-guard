@@ -1,18 +1,18 @@
-# Pocket Guard — demo video script (target 2:30, hard limit 3:00)
+# Pocket Guard - demo video script (target 2:30, hard limit 3:00)
 
 Record the phone screen (Android: Quick Settings → Screen record, with mic). Use the **release APK built with the
-live proxy URL** (not sample mode — make sure no yellow "SAMPLE DATA" banner shows). Install the Fake Wallet first.
+live proxy URL** (not sample mode - make sure no yellow "SAMPLE DATA" banner shows). Install the Fake Wallet first.
 Speak slowly; the numbers on screen will be live, so read what you see.
 
 ---
 
-**0:00–0:15 — The problem (home screen)**
+**0:00-0:15 - The problem (home screen)**
 
-> "On Solana, a new token launches every few seconds and most of them are traps — the creator can print more, freeze
+> "On Solana, a new token launches every few seconds and most of them are traps - the creator can print more, freeze
 > your tokens, or pull the liquidity. Pocket Guard checks a token before you buy it, using CoinGecko's on-chain data,
 > and shows the price in naira."
 
-**0:15–0:45 — Wallet connect + sign (the required wallet flow)**
+**0:15-0:45 - Wallet connect + sign (the required wallet flow)**
 
 1. Tap **Connect with Seeker** → Fake Wallet opens → **Authorize**.
 
@@ -20,11 +20,11 @@ Speak slowly; the numbers on screen will be live, so read what you see.
 
 2. Tap **Sign to unlock watchlist** → Fake Wallet shows the message → **Sign**.
 
-> "To unlock my watchlist I sign a free message that proves I own this wallet — no transaction, no SOL."
+> "To unlock my watchlist I sign a free message that proves I own this wallet - no transaction, no SOL."
 
 3. Point at the badge: **SIGNED ✓**.
 
-**0:45–1:30 — Check a safe-looking token**
+**0:45-1:30 - Check a safe-looking token**
 
 1. Tap **BONK** under "Try".
 
@@ -41,7 +41,7 @@ Speak slowly; the numbers on screen will be live, so read what you see.
 
 5. Tap **Watch**. Type a price a little above the current one → **Alert above**.
 
-**1:30–2:10 — Check a risky token**
+**1:30-2:10 - Check a risky token**
 
 1. Back. Paste the mint of a token launched today (copy one from GeckoTerminal's _New pools → Solana_ just before
    recording) → **Check token**. (Or tap **Scan QR** and scan a QR of the mint to show the camera scan.)
@@ -53,7 +53,7 @@ Speak slowly; the numbers on screen will be live, so read what you see.
 
 > "Top holders and live trades from CoinGecko's on-chain API."
 
-**2:10–2:30 — Watchlist, alerts, attribution, key safety**
+**2:10-2:30 - Watchlist, alerts, attribution, key safety**
 
 1. Back to home: the watchlist now shows BONK with its stamp. Tap **Alerts ›**.
 
@@ -62,7 +62,7 @@ Speak slowly; the numbers on screen will be live, so read what you see.
 2. Point at **"Data by CoinGecko API"** at the bottom.
 
 > "All CoinGecko data goes through my own Cloudflare proxy, so the API key is never in the app or the repo.
-> Pocket Guard — scan before you buy."
+> Pocket Guard - scan before you buy."
 
 ---
 

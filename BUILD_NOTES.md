@@ -1,4 +1,4 @@
-# Pocket Guard — build notes
+# Pocket Guard - build notes
 
 Started 12 Dec 2026 13:30 WAT for the Superteam Earn bounty *Long Tail: Seeker Mobile Apps with CoinGecko Data*.
 Submission deadline: **15 Dec 23:59 UTC = Wed 16 Dec 00:59 WAT.**
@@ -8,12 +8,12 @@ Submission deadline: **15 Dec 23:59 UTC = Wed 16 Dec 00:59 WAT.**
 - Template: `npx solana-mobile@latest create pocket-guard --template expo-kit-minimal --pm npm --skip-install --skip-git`
   (official Solana Mobile CLI; Expo 58 / RN 0.88 / @solana/kit / Seeker Connect). Template demo screens removed with
   the template's own `reset-project` script (commit `0bcd259`), so the scaffold history is visible.
-- Wallet: Seeker Connect (MWA under the hood) on **devnet** — connect + `signMessages` only, no transactions.
+- Wallet: Seeker Connect (MWA under the hood) on **devnet** - connect + `signMessages` only, no transactions.
 - Token data: CoinGecko on-chain endpoints for Solana **mainnet** tokens; mint/freeze authority from mainnet RPC.
 - Proxy: **Cloudflare Worker** (`proxy/`), key in the `COINGECKO_API_KEY` secret, 8-route allowlist, edge cache.
 - No proxy URL → sample-data mode with a visible "SAMPLE DATA" banner (two fake tokens: a blue-chip and a fresh pump).
-- Design: "printed safety slip" — paper `#F4F1EA`, ink `#1B1B18`, three verdict inks, rotated stamp, dashed slip.
-- Risk engine: points per check (see README / `lib/risk.ts`), bands 0–19 / 20–49 / 50+.
+- Design: "printed safety slip" - paper `#F4F1EA`, ink `#1B1B18`, three verdict inks, rotated stamp, dashed slip.
+- Risk engine: points per check (see README / `lib/risk.ts`), bands 0-19 / 20-49 / 50+.
 
 ## Verified here
 
@@ -30,7 +30,7 @@ Submission deadline: **15 Dec 23:59 UTC = Wed 16 Dec 00:59 WAT.**
 - Wallet connect/sign with Fake Wallet on a real device or emulator.
 - Live CoinGecko responses through the deployed proxy (endpoint paths and fields were checked against the CoinGecko
   docs on 12 Dec; `top_holders` and holder distribution are marked beta by CoinGecko).
-- On-device Ed25519 verification (`verifySignature`) — Hermes may lack it; the app then shows "SIGNED ✓" without
+- On-device Ed25519 verification (`verifySignature`) - Hermes may lack it; the app then shows "SIGNED ✓" without
   "VERIFIED" and still unlocks.
 - QR scanning, notifications and the background task on a device.
 
@@ -54,7 +54,7 @@ Field names matched `lib/coingecko.ts`. Fixed from the real responses:
 - `is_honeypot` (and mint/freeze authority) come back as strings `"yes" | "no" | "unknown"`, not booleans.
 - `top_holders` returns `{"data": []}` when CoinGecko has no holder data (fresh pump.fun tokens); this used to crash the report.
 - `launchpad_details` also appears on the token endpoint; used as a fallback for the bonding-curve check.
-- Fresh tokens can have `total_reserve_in_usd: null`, `gt_score: null`, `holders.count: null` — already handled.
+- Fresh tokens can have `total_reserve_in_usd: null`, `gt_score: null`, `holders.count: null` - already handled.
 Sample mode now serves a real BONK snapshot (`lib/fixtures/bonk-2026-12-12.json`, trimmed); the "risky pump" sample stays illustrative.
 Real BONK verdict: SAFE, score 10 (top-10 holders 40.4% → caution). Proxy allowlist accepts all 10 app paths.
 

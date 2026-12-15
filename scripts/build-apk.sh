@@ -20,9 +20,9 @@ cd "$(dirname "$0")/.."
 : "${POCKETGUARD_KEY_PASSWORD:?set POCKETGUARD_KEY_PASSWORD}"
 
 if [ -f .env ]; then
-  grep -q '^EXPO_PUBLIC_PROXY_URL=https://' .env || echo "warning: EXPO_PUBLIC_PROXY_URL not set in .env — the APK will run in SAMPLE DATA mode"
+  grep -q '^EXPO_PUBLIC_PROXY_URL=https://' .env || echo "warning: EXPO_PUBLIC_PROXY_URL not set in .env - the APK will run in SAMPLE DATA mode"
 else
-  echo "warning: no .env — the APK will run in SAMPLE DATA mode"
+  echo "warning: no .env - the APK will run in SAMPLE DATA mode"
 fi
 
 ./scripts/check-no-secrets.sh

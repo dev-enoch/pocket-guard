@@ -1,5 +1,5 @@
 // Runtime configuration. EXPO_PUBLIC_* values are inlined into the bundle at build time,
-// so ONLY public values may go here. The CoinGecko key never does — it lives in the proxy.
+// so ONLY public values may go here. The CoinGecko key never does - it lives in the proxy.
 
 const proxy = (process.env.EXPO_PUBLIC_PROXY_URL ?? '').trim().replace(/\/$/, '')
 

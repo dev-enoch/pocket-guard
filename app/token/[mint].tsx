@@ -163,7 +163,7 @@ export default function TokenScreen() {
         <Row label="Liquidity" value={formatCompact(d.liquidityUsd, 'USD')} />
         <Row label="24h volume" value={formatCompact(d.volume24hUsd, 'USD')} />
         <Row label="FDV" value={formatCompact(d.fdvUsd, 'USD')} />
-        <Row label="Holders" value={d.holdersCount ? d.holdersCount.toLocaleString('en-US') : '—'} />
+        <Row label="Holders" value={d.holdersCount ? d.holdersCount.toLocaleString('en-US') : '-'} />
       </Section>
 
       <Section title="Top pools">

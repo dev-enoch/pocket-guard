@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<PropsWithChildren, State> {
       <View style={s.screen}>
         <Text style={s.brand}>POCKET GUARD</Text>
         <Text style={s.body}>
-          Something failed while starting. Tap retry — if it keeps happening, reinstall the latest APK.
+          Something failed while starting. Tap retry - if it keeps happening, reinstall the latest APK.
         </Text>
         <Pressable style={s.button} onPress={() => this.setState({ error: null })}>
           <Text style={s.buttonText}>Retry</Text>
